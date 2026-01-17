@@ -2,12 +2,11 @@ module ArrayDSA
     ( findClosestNumber
     ) where
 
+import Data.List (maximumBy)
+import Data.Ord  (comparing)
+
 findClosestNumber :: [Int] -> Int
-findClosestNumber (x:xs) = foldl choose x xs
+findClosestNumber =
+  maximumBy (comparing key)
   where
-    choose best cur
-      | abs cur < abs best = cur
-      | abs cur == abs best && cur > best = cur
-      | otherwise = best
-findClosestNumber [] =
-  error "empty list"
+    key x = (-abs x, x)
