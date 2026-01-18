@@ -1,5 +1,6 @@
 module ArrayDSA
     ( findClosestNumber,
+      mergeAlternately,
       maxProfit
     ) where
 
@@ -11,6 +12,10 @@ findClosestNumber =
   maximumBy (comparing key)
   where
     key x = (-abs x, x)
+
+mergeAlternately :: String -> String -> String
+mergeAlternately (x:xs) (y:ys) = x : y : mergeAlternately xs ys
+mergeAlternately xs     ys     = xs ++ ys
 
 maxProfit :: [Int] -> Int
 maxProfit prices =
