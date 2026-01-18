@@ -6,9 +6,9 @@ cabal-version: 1.12
 
 name:           haskell-dsa
 version:        0.1.0.0
-description:    Please see the README on GitHub at <https://github.com/wizardbeard/haskell-dsa#readme>
-homepage:       https://github.com/wizardbeard/haskell-dsa#readme
-bug-reports:    https://github.com/wizardbeard/haskell-dsa/issues
+description:    Please see the README on GitHub at <https://github.com/HaskellDSA/haskell-dsa#readme>
+homepage:       https://github.com/HaskellDSA/haskell-dsa#readme
+bug-reports:    https://github.com/HaskellDSA/haskell-dsa/issues
 author:         Ramon Long
 maintainer:     ramonjlongiii@gmail.com
 copyright:      2026 The Wizard & The Wyrd, LLC
@@ -21,7 +21,7 @@ extra-source-files:
 
 source-repository head
   type: git
-  location: https://github.com/wizardbeard/haskell-dsa
+  location: https://github.com/HaskellDSA/haskell-dsa
 
 library
   exposed-modules:
