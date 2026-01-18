@@ -1,2 +1,35 @@
+import Test.Hspec ( hspec, describe, it, shouldBe )
+import ArrayDSA ( findClosestNumber, maxProfit )
+
 main :: IO ()
-main = putStrLn "Test suite not yet implemented"
+main = hspec $ do
+  describe "findClosestNumber" $ do
+
+    it "returns the closest number to zero" $ do
+      findClosestNumber [-4, -2, 1, 4, 8] `shouldBe` 1
+
+    it "prefers the larger value when distances tie" $ do
+      findClosestNumber [-2, 2] `shouldBe` 2
+
+    it "handles single-element lists" $ do
+      findClosestNumber [5] `shouldBe` 5
+
+    it "handles all negative numbers" $ do
+      findClosestNumber [-10, -3, -5] `shouldBe` -3
+
+    it "handles zero correctly" $ do
+      findClosestNumber [0, -1, 1] `shouldBe` 0
+
+  describe "maxProfit" $ do
+
+    it "returns 0 when array is empty" $ do
+      maxProfit [] `shouldBe` 0
+
+    it "returns 5" $ do
+      maxProfit [7, 1, 5, 3, 6, 4] `shouldBe` 5
+
+    it "returns 0 after multiple transactions" $ do
+      maxProfit [7, 6, 4, 3, 1] `shouldBe` 0
+
+    it "returns 0 after a single transaction" $ do
+      maxProfit [1] `shouldBe` 0

@@ -1,0 +1,8 @@
+cradle:
+  stack:
+    - path: "./src"
+      component: "haskell-dsa:lib"
+    - path: "./app"
+      component: "haskell-dsa:exe:haskell-dsa-exe"
+    - path: "./test"
+      component: "haskell-dsa:test:haskell-dsa-test"

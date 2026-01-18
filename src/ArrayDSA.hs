@@ -1,5 +1,6 @@
 module ArrayDSA
-    ( findClosestNumber
+    ( findClosestNumber,
+      maxProfit
     ) where
 
 import Data.List (maximumBy)
@@ -10,3 +11,9 @@ findClosestNumber =
   maximumBy (comparing key)
   where
     key x = (-abs x, x)
+
+maxProfit :: [Int] -> Int
+maxProfit prices =
+  maximum (0 : zipWith (-) prices mins)
+  where
+    mins = scanl1 min prices
