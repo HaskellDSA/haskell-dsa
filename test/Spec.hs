@@ -1,5 +1,10 @@
 import Test.Hspec ( hspec, describe, it, shouldBe )
-import ArrayDSA ( findClosestNumber, mergeAlternately, maxProfit )
+import ArrayDSA ( 
+  findClosestNumber, 
+  mergeAlternately, 
+  maxProfit,
+  summaryRanges 
+  )
 
 main :: IO ()
 main = hspec $ do
@@ -32,3 +37,11 @@ main = hspec $ do
       maxProfit [7, 6, 4, 3, 1] `shouldBe` 0
     it "returns 0 after a single transaction" $ do
       maxProfit [1] `shouldBe` 0
+
+  describe "summaryRanges" $ do
+    it "returns an empty array" $ do
+      summaryRanges [] `shouldBe` []
+    it "returns 3 values" $ do
+      summaryRanges [0, 1, 2, 4, 5, 7] `shouldBe` ["0->2", "4->5", "7"]
+    it "returns 5 values" $ do
+      summaryRanges [0, 2, 3, 4, 6, 8, 9] `shouldBe` ["0", "2->4", "6", "8->9"]
